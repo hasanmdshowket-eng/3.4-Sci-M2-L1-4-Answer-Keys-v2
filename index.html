@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEOSCIENCE Level 3 — Module 2 Answer Key (Lessons 1–4)</title>
+<style>
+  /* =========================================================
+     NEOSCIENCE Level 3 — Module 2 Answer Key
+     Deep Academic Palette · Times New Roman
+     ========================================================= */
+
+  :root {
+    --navy:        #1e3a5f;
+    --navy-deep:   #142845;
+    --navy-soft:   #2a4a78;
+    --ivory:       #faf6ed;
+    --parchment:   #f5efe1;
+    --gold:        #c9a24b;
+    --gold-deep:   #a8842f;
+    --burgundy:    #7a1f2b;
+    --forest:      #2d5f3f;
+    --ink:         #1a1a1a;
+    --muted:       #5b5b5b;
+    --rule:        #d9cfb6;
+    --answer-bg:   #fff8e6;
+    --answer-edge: #c9a24b;
+    --true-bg:     #e9f5ec;
+    --true-edge:   #2d5f3f;
+    --false-bg:    #fbe9eb;
+    --false-edge:  #7a1f2b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: "Times New Roman", Times, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(201,162,75,0.06), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(30,58,95,0.06), transparent 45%),
+      linear-gradient(180deg, #faf6ed 0%, #f5efe1 100%);
+    background-attachment: fixed;
+    line-height: 1.55;
+    font-size: 17px;
+  }
+
+  /* Decorative page texture overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(201,162,75,0.025) 0 2px, transparent 2px 12px);
+    z-index: 0;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 28px 80px; }
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  header.masthead {
+    position: relative;
+    padding: 48px 0 36px;
+    border-bottom: 3px double var(--gold);
+    text-align: center;
+  }
+  .crest {
+    width: 76px; height: 76px; margin: 0 auto 14px;
+    border: 2.5px solid var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ivory);
+    box-shadow: 0 0 0 4px var(--gold) inset, 0 6px 18px rgba(20,40,69,0.18);
+  }
+  .crest svg { width: 44px; height: 44px; }
+
+  .eyebrow {
+    letter-spacing: 5px;
+    font-size: 13px;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  h1.title {
+    font-size: 44px;
+    color: var(--navy);
+    margin: 0 0 6px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .subtitle {
+    font-size: 19px;
+    font-style: italic;
+    color: var(--muted);
+    margin: 0;
+  }
+  .meta-row {
+    margin-top: 18px;
+    display: inline-flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .meta-pill {
+    background: var(--navy);
+    color: var(--ivory);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(20,40,69,0.2);
+  }
+  .meta-pill.gold { background: var(--gold); color: var(--navy-deep); }
+
+  /* =========================================================
+     STICKY TAB NAV
+     ========================================================= */
+  nav.tabs {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    margin: 0 -28px 32px;
+    padding: 0 28px;
+  }
+  .tab-row {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: rgba(250,246,237,0.7);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 16px 22px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .2s ease;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn:hover { color: var(--ivory); background: rgba(255,255,255,0.05); }
+  .tab-btn.active {
+    color: var(--ivory);
+    border-bottom: 3px solid var(--gold);
+    background: rgba(201,162,75,0.08);
+    font-weight: 700;
+  }
+  .tab-btn .num {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy-deep);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 22px;
+    text-align: center;
+    margin-right: 8px;
+    font-weight: 700;
+  }
+  .tab-btn.active .num { background: var(--ivory); }
+
+  /* =========================================================
+     LESSON PANEL
+     ========================================================= */
+  .lesson-panel { display: none; animation: fade .35s ease; }
+  .lesson-panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px);} to {opacity:1; transform:none;} }
+
+  .lesson-banner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: var(--ivory);
+    padding: 28px 32px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 26px rgba(20,40,69,0.22);
+    border-left: 6px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-banner::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(201,162,75,0.18), transparent 70%);
+    border-radius: 50%;
+  }
+  .lesson-banner .badge {
+    flex: 0 0 auto;
+    width: 64px; height: 64px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  .lesson-banner .badge .lbl { font-size: 10px; letter-spacing: 1.5px; }
+  .lesson-banner .badge .n { font-size: 28px; margin-top: 2px; }
+  .lesson-banner .banner-text { flex: 1; min-width: 0; position: relative; z-index: 1; }
+  .lesson-banner h2 {
+    margin: 0 0 4px;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+  }
+  .lesson-banner .topic {
+    font-style: italic;
+    color: rgba(250,246,237,0.85);
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  /* =========================================================
+     SECTION CARDS
+     ========================================================= */
+  .section {
+    background: #fffdf7;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(20,40,69,0.06);
+  }
+  .section-head {
+    background: linear-gradient(90deg, var(--parchment) 0%, #fffdf7 100%);
+    padding: 14px 22px;
+    border-bottom: 2px solid var(--gold);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-head .icon-box {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    color: var(--ivory);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex: 0 0 auto;
+  }
+  .section-head .icon-box svg { width: 20px; height: 20px; }
+  .section-head h3 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+  .section-head .dir {
+    margin-left: auto;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .section-body { padding: 22px 26px; }
+
+  /* Word Bank */
+  .word-bank {
+    background: var(--navy-deep);
+    color: var(--ivory);
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    display: flex; flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .word-bank .lbl {
+    color: var(--gold);
+    font-style: italic;
+    letter-spacing: 1px;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-right: 6px;
+  }
+  .word-bank .term {
+    background: rgba(201,162,75,0.18);
+    border: 1px solid var(--gold);
+    color: var(--ivory);
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 14px;
+  }
+
+  /* Question + Answer Block */
+  .qa {
+    padding: 14px 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .qa:last-child { border-bottom: none; }
+  .q-line {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .q-num {
+    flex: 0 0 auto;
+    min-width: 26px;
+    color: var(--gold-deep);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .q-text { flex: 1; }
+  .answer-block {
+    margin-left: 36px;
+    background: var(--answer-bg);
+    border-left: 3px solid var(--answer-edge);
+    padding: 10px 14px;
+    border-radius: 0 4px 4px 0;
+  }
+  .answer-block .ans-label {
+    color: var(--gold-deep);
+    font-weight: 700;
+    font-style: italic;
+    margin-right: 8px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .answer-block .ans-value {
+    color: var(--navy-deep);
+    font-weight: 700;
+  }
+  .answer-block .rationale {
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* Matching Tables */
+  table.match-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    background: #fffdf7;
+  }
+  table.match-table th {
+    background: var(--navy);
+    color: var(--ivory);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  table.match-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  table.match-table tr:nth-child(even) td { background: rgba(201,162,75,0.05); }
+  table.match-table .qcol { width: 60%; font-style: italic; }
+  table.match-table .acol { width: 40%; }
+  table.match-table .letter {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy-deep);
+    width: 28px; height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-right: 8px;
+    font-size: 14px;
+  }
+  table.match-table .ans-term {
+    color: var(--navy-deep);
+    font-weight: 700;
+  }
+
+  /* D/R Pill (Dominant/Recessive) */
+  .dr-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .dr-pill.d { background: var(--true-bg); color: var(--forest); border: 1px solid var(--forest); }
+  .dr-pill.r { background: var(--false-bg); color: var(--burgundy); border: 1px solid var(--burgundy); }
+
+  /* True / False */
+  .tf-pill {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 13px;
+  }
+  .tf-pill.t { background: var(--true-bg); color: var(--forest); border: 1.5px solid var(--forest); }
+  .tf-pill.f { background: var(--false-bg); color: var(--burgundy); border: 1.5px solid var(--burgundy); }
+
+  /* =========================================================
+     CELL CYCLE DIAGRAM (Lesson 1)
+     ========================================================= */
+  .cellcycle-diagram {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0 8px;
+  }
+  .cc-stage {
+    background: #fffdf7;
+    border: 2px solid var(--navy-soft);
+    border-radius: 8px;
+    padding: 18px 12px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .cc-stage .arrow {
+    position: absolute;
+    right: -16px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold-deep);
+    font-size: 26px;
+    z-index: 2;
+  }
+  .cc-stage:last-child .arrow { display: none; }
+  .cc-circle {
+    width: 70px; height: 70px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    background: radial-gradient(circle, var(--ivory) 40%, var(--parchment) 100%);
+    position: relative;
+  }
+  .cc-circle.interphase { background: radial-gradient(circle, #cfe8d8 30%, #fff 100%); }
+  .cc-circle.prophase  { background: radial-gradient(circle, #f4d3a1 30%, #fff 100%); }
+  .cc-circle.metaphase { background: radial-gradient(circle, #d4b6e6 30%, #fff 100%); }
+  .cc-circle.cytokinesis {
+    background:
+      radial-gradient(circle at 30% 50%, var(--ivory) 12px, transparent 13px),
+      radial-gradient(circle at 70% 50%, var(--ivory) 12px, transparent 13px),
+      radial-gradient(circle, #f4c4c4 0%, #fff 100%);
+  }
+  .cc-circle::before, .cc-circle::after {
+    content: ""; position: absolute; background: var(--burgundy); border-radius: 50%;
+  }
+  .cc-circle.interphase::before { width: 6px; height: 6px; top: 30%; left: 40%; }
+  .cc-circle.interphase::after  { width: 4px; height: 4px; top: 55%; left: 60%; }
+  .cc-circle.prophase::before  { width: 18px; height: 3px; top: 35%; left: 26px; transform: rotate(40deg); background: var(--burgundy); border-radius: 2px; }
+  .cc-circle.prophase::after   { width: 18px; height: 3px; top: 55%; left: 26px; transform: rotate(-40deg); background: var(--gold-deep); border-radius: 2px; }
+  .cc-circle.metaphase::before { width: 50px; height: 2px; top: 50%; left: 9px; transform: translateY(-50%); background: var(--burgundy); border-radius: 1px; }
+  .cc-circle.metaphase::after  { width: 4px; height: 4px; top: calc(50% - 2px); left: 18px; background: var(--gold-deep); border-radius: 50%; box-shadow: 12px 0 0 var(--gold-deep), 24px 0 0 var(--gold-deep), 36px 0 0 var(--gold-deep); }
+  .cc-stage h4 { margin: 6px 0 2px; color: var(--navy); font-size: 15px; letter-spacing: 0.5px; }
+  .cc-stage p { margin: 0; font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.4; }
+
+  /* =========================================================
+     PEA TRAITS CHART (Lesson 2)
+     ========================================================= */
+  .pea-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 14px 0 6px;
+  }
+  .pea-card {
+    display: flex;
+    background: #fffdf7;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(20,40,69,0.07);
+  }
+  .pea-side {
+    flex: 1; padding: 14px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .pea-side.dom { background: linear-gradient(180deg, #e9f5ec 0%, #fffdf7 100%); border-right: 1px dashed var(--rule); }
+  .pea-side.rec { background: linear-gradient(180deg, #fbe9eb 0%, #fffdf7 100%); }
+  .pea-side .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .pea-side.dom .tag { background: var(--forest); color: #fff; }
+  .pea-side.rec .tag { background: var(--burgundy); color: #fff; }
+  .pea-icon { font-size: 28px; line-height: 1; margin: 4px 0; }
+  .pea-side .lbl { font-size: 13px; color: var(--navy-deep); font-weight: 700; }
+
+  /* =========================================================
+     INHERITED vs LEARNED (Lesson 3)
+     ========================================================= */
+  .trait-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 18px 0;
+  }
+  .trait-col {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(20,40,69,0.08);
+  }
+  .trait-col .col-head {
+    padding: 14px 18px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .trait-col.inh .col-head { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%); }
+  .trait-col.lrn .col-head { background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 100%); }
+  .trait-col .col-head h4 { margin: 0; font-size: 17px; letter-spacing: 0.5px; }
+  .trait-col .col-head svg { width: 22px; height: 22px; }
+  .trait-col ul {
+    margin: 0; padding: 12px 18px 18px;
+    background: #fffdf7;
+    list-style: none;
+  }
+  .trait-col li {
+    padding: 7px 0;
+    border-bottom: 1px dotted var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .trait-col li:last-child { border-bottom: none; }
+  .trait-col li::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto;
+  }
+  .trait-col.inh li::before { background: var(--navy); }
+  .trait-col.lrn li::before { background: var(--gold-deep); }
+
+  /* =========================================================
+     GENOTYPE / PHENOTYPE MINI CARDS (Lesson 3)
+     ========================================================= */
+  .geno-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .geno-card {
+    border: 1.5px solid var(--navy-soft);
+    border-radius: 6px;
+    padding: 14px;
+    background: #fffdf7;
+  }
+  .geno-card h5 {
+    margin: 0 0 4px;
+    color: var(--navy);
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+  .geno-card .formula {
+    font-style: italic;
+    color: var(--gold-deep);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .geno-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+  /* =========================================================
+     MENDEL FACTORS DIAGRAM (Lesson 4)
+     ========================================================= */
+  .factors-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 10px;
+    align-items: stretch;
+    margin: 16px 0;
+  }
+  .factor-box {
+    padding: 14px 12px;
+    text-align: center;
+    border-radius: 6px;
+    border: 2px solid;
+    background: #fffdf7;
+  }
+  .factor-box.egg { border-color: var(--burgundy); }
+  .factor-box.sperm { border-color: var(--navy); }
+  .factor-box.off { border-color: var(--forest); background: linear-gradient(180deg, #e9f5ec 0%, #fffdf7 100%); }
+  .factor-box .factor-icon { font-size: 30px; line-height: 1; }
+  .factor-box h5 { margin: 6px 0 2px; font-size: 15px; color: var(--navy-deep); }
+  .factor-box .desc { font-size: 12px; color: var(--muted); font-style: italic; }
+  .factor-box .alleles {
+    margin-top: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold-deep);
+  }
+  .factors-flow .arr {
+    align-self: center;
+    font-size: 26px;
+    color: var(--gold-deep);
+  }
+
+  /* =========================================================
+     COMPLETION SENTENCE LIST
+     ========================================================= */
+  .completion-list { counter-reset: comp; }
+  .completion-list .qa { counter-increment: comp; }
+  .completion-list .q-num::before { content: counter(comp) "."; }
+
+  /* =========================================================
+     PUNNETT SQUARE (Lesson 4)
+     ========================================================= */
+  .punnett-wrap {
+    display: flex; justify-content: center; margin: 18px 0 6px;
+  }
+  table.punnett {
+    border-collapse: collapse;
+    border: 2px solid var(--navy);
+  }
+  table.punnett td, table.punnett th {
+    width: 80px; height: 60px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid var(--rule);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy-deep);
+  }
+  table.punnett th {
+    background: var(--navy);
+    color: var(--ivory);
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+  table.punnett td.tt { color: var(--forest); background: var(--true-bg); }
+  table.punnett td.td { color: var(--gold-deep); background: var(--answer-bg); }
+
+  /* Key Concept Banner */
+  .key-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+    color: var(--navy-deep);
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 14px 0 20px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(168,132,47,0.25);
+  }
+  .key-banner .kb-icon { font-size: 24px; }
+  .key-banner .kb-text { font-style: italic; font-size: 16px; line-height: 1.4; }
+  .key-banner b { font-weight: 700; }
+
+  /* Decorative SVG divider */
+  .dna-divider {
+    display: flex; justify-content: center;
+    margin: 28px 0;
+    opacity: 0.6;
+  }
+  .dna-divider svg { height: 30px; }
+
+  /* Footer */
+  footer.foot {
+    text-align: center;
+    padding: 30px 0 10px;
+    border-top: 3px double var(--gold);
+    color: var(--muted);
+    font-style: italic;
+    font-size: 14px;
+    margin-top: 40px;
+  }
+  footer.foot b { color: var(--navy); font-style: normal; }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    h1.title { font-size: 30px; }
+    .cellcycle-diagram { grid-template-columns: 1fr 1fr; }
+    .cellcycle-diagram .cc-stage .arrow { display: none; }
+    .pea-grid, .trait-columns, .geno-grid { grid-template-columns: 1fr; }
+    .factors-flow { grid-template-columns: 1fr; }
+    .factors-flow .arr { transform: rotate(90deg); }
+    .lesson-banner { flex-direction: column; text-align: center; }
+    table.match-table .qcol, table.match-table .acol { width: auto; display: block; }
+  }
+
+  @media (max-width: 540px) {
+    .cellcycle-diagram { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px 60px; }
+    nav.tabs { margin: 0 -16px 24px; padding: 0 16px; }
+    h1.title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ========== MASTHEAD ========== -->
+  <header class="masthead">
+    <div class="crest">
+      <!-- DNA helix icon -->
+      <svg viewBox="0 0 64 64" fill="none" stroke="#1e3a5f" stroke-width="2.5" stroke-linecap="round">
+        <path d="M16 6 C 48 18, 16 30, 48 42, 16 54, 48 58"/>
+        <path d="M48 6 C 16 18, 48 30, 16 42, 48 54, 16 58"/>
+        <line x1="20" y1="14" x2="44" y2="14" stroke="#c9a24b"/>
+        <line x1="20" y1="26" x2="44" y2="26" stroke="#c9a24b"/>
+        <line x1="20" y1="38" x2="44" y2="38" stroke="#c9a24b"/>
+        <line x1="20" y1="50" x2="44" y2="50" stroke="#c9a24b"/>
+      </svg>
+    </div>
+    <div class="eyebrow">Answer Key &middot; Teacher's Edition</div>
+    <h1 class="title">NEOSCIENCE Level 3 Workbook</h1>
+    <p class="subtitle">Module 2 &mdash; Genetics &amp; Heredity &middot; Lessons 1–4 (pp. 7–11)</p>
+    <div class="meta-row">
+      <span class="meta-pill">Module 2</span>
+      <span class="meta-pill gold">4 Lessons</span>
+      <span class="meta-pill">Pages 7–11</span>
+    </div>
+  </header>
+
+  <!-- ========== STICKY TAB NAV ========== -->
+  <nav class="tabs">
+    <div class="tab-row">
+      <button class="tab-btn active" data-target="L1"><span class="num">1</span>Cell Cycle</button>
+      <button class="tab-btn" data-target="L2"><span class="num">2</span>Mendel's Work</button>
+      <button class="tab-btn" data-target="L3"><span class="num">3</span>Heredity Discoveries</button>
+      <button class="tab-btn" data-target="L4"><span class="num">4</span>Applying Mendel</button>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       LESSON 1 — CELL CYCLE
+       ============================================ -->
+  <section class="lesson-panel active" id="L1">
+
+    <div class="lesson-banner">
+      <div class="badge"><div class="lbl">LESSON</div><div class="n">1</div></div>
+      <div class="banner-text">
+        <h2>Mo2-L1 · The Cell Cycle</h2>
+        <div class="topic">Cell Division, Mitosis &amp; Cytokinesis</div>
+      </div>
+    </div>
+
+    <!-- VOCABULARY REVIEW -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h3>Vocabulary Review</h3>
+        <span class="dir">Replace underlined words with a term from the word bank</span>
+      </div>
+      <div class="section-body">
+
+        <div class="word-bank">
+          <span class="lbl">Word Bank:</span>
+          <span class="term">cell cycle</span>
+          <span class="term">centromere</span>
+          <span class="term">cytokinesis</span>
+          <span class="term">daughter cells</span>
+          <span class="term">eukaryotic</span>
+          <span class="term">interphase</span>
+          <span class="term">mitosis</span>
+          <span class="term">sister chromatids</span>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">At the end of the cell cycle, the <u>division of the cell's nucleus</u> occurs.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">mitosis</span>
+            <span class="rationale">Mitosis is the specific process by which the cell's nucleus divides, producing two genetically identical nuclei.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text">Until the sister chromatids in each duplicated chromosome separate during mitosis, they are held together by a <u>special structure</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">centromere</span>
+            <span class="rationale">The centromere is the constricted region of a chromosome that holds the two sister chromatids together until they separate.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">3.</span>
+            <span class="q-text">A chromosome is made up of <u>two identical coiled strands of DNA</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">sister chromatids</span>
+            <span class="rationale">After DNA replication, each chromosome consists of two identical sister chromatids, joined at the centromere.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">4.</span>
+            <span class="q-text">Following mitosis, the <u>division of the cell's cytoplasm</u> occurs.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">cytokinesis</span>
+            <span class="rationale">Cytokinesis is the physical splitting of the cytoplasm, completing cell division by forming two separate daughter cells.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPT CHECK -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Key Concept Check</h3>
+        <span class="dir">Short answer</span>
+      </div>
+      <div class="section-body">
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">Explain what kind of organism might use cell division as a form of reproduction.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">Single-celled (unicellular) organisms — such as bacteria, amoebas, and paramecia — use cell division as their primary form of reproduction (asexual reproduction). Some multicellular organisms, like hydra and yeast, also reproduce by budding, which is a form of cell division.</span>
+          </div>
+        </div>
+
+        <!-- Cell Cycle SmartArt -->
+        <div class="key-banner">
+          <span class="kb-icon">⬡</span>
+          <span class="kb-text"><b>Key Concept:</b> The cell cycle is the series of events that take place in a cell leading to its growth, the duplication of its DNA, and its division to produce two genetically identical daughter cells.</span>
+        </div>
+
+        <div class="cellcycle-diagram">
+          <div class="cc-stage">
+            <div class="arrow">▶</div>
+            <div class="cc-circle interphase"></div>
+            <h4>Interphase</h4>
+            <p>Cell grows &amp; DNA is copied</p>
+          </div>
+          <div class="cc-stage">
+            <div class="arrow">▶</div>
+            <div class="cc-circle prophase"></div>
+            <h4>Mitosis</h4>
+            <p>Nucleus divides</p>
+          </div>
+          <div class="cc-stage">
+            <div class="arrow">▶</div>
+            <div class="cc-circle metaphase"></div>
+            <h4>Cytokinesis</h4>
+            <p>Cytoplasm divides</p>
+          </div>
+          <div class="cc-stage">
+            <div class="cc-circle cytokinesis"></div>
+            <h4>Daughter Cells</h4>
+            <p>Two identical new cells</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LESSON REVIEW QUIZ (MATCHING) -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-4 5 4 5"/><path d="M15 7l4 5-4 5"/></svg>
+        </div>
+        <h3>Lesson Review Quiz · Matching</h3>
+        <span class="dir">Write the letter of the matching term</span>
+      </div>
+      <div class="section-body">
+        <table class="match-table">
+          <thead><tr><th>Definition</th><th>Correct Match</th></tr></thead>
+          <tbody>
+            <tr><td class="qcol">1. When a cell grows and develops</td>
+                <td class="acol"><span class="letter">C</span><span class="ans-term">interphase</span></td></tr>
+            <tr><td class="qcol">2. When a cell's cytoplasm divides</td>
+                <td class="acol"><span class="letter">A</span><span class="ans-term">cytokinesis</span></td></tr>
+            <tr><td class="qcol">3. When a cell's nucleus divides</td>
+                <td class="acol"><span class="letter">B</span><span class="ans-term">mitosis</span></td></tr>
+            <tr><td class="qcol">4. Includes interphase and the mitotic phase</td>
+                <td class="acol"><span class="letter">F</span><span class="ans-term">cell cycle</span></td></tr>
+            <tr><td class="qcol">5. Two identical strands of DNA that make up a chromosome</td>
+                <td class="acol"><span class="letter">D</span><span class="ans-term">sister chromatids</span></td></tr>
+            <tr><td class="qcol">6. Holds together the DNA strands in a chromosome</td>
+                <td class="acol"><span class="letter">E</span><span class="ans-term">centromere</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================
+       LESSON 2 — MENDEL'S WORK
+       ============================================ -->
+  <section class="lesson-panel" id="L2">
+
+    <div class="lesson-banner">
+      <div class="badge"><div class="lbl">LESSON</div><div class="n">2</div></div>
+      <div class="banner-text">
+        <h2>Mo2-L2 · Mendel's Work</h2>
+        <div class="topic">Heredity, Genetics &amp; the Pea Plant Experiments</div>
+      </div>
+    </div>
+
+    <!-- VOCABULARY REVIEW -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h3>Vocabulary Review</h3>
+        <span class="dir">Replace underlined words with a term from the word bank</span>
+      </div>
+      <div class="section-body">
+
+        <div class="word-bank">
+          <span class="lbl">Word Bank:</span>
+          <span class="term">dominant trait</span>
+          <span class="term">egg</span>
+          <span class="term">recessive trait</span>
+          <span class="term">sperm</span>
+          <span class="term">genetics</span>
+          <span class="term">heredity</span>
+          <span class="term">hybrid</span>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">Mendel used his pea plants to study the <u>passing of traits from parents to offspring</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">heredity</span>
+            <span class="rationale">Heredity is the passing of traits from parent to offspring — the central phenomenon Mendel studied.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text">Mendel's research is considered to be the foundation of the <u>study of how traits are passed from parent to offspring</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">genetics</span>
+            <span class="rationale">Genetics is the branch of biology that studies heredity; Mendel is rightly called the "father of genetics."</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">3.</span>
+            <span class="q-text">Mendel cross-pollinated pea plants with different forms of the same trait to produce offspring with <u>two different forms of the same trait</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">hybrid</span>
+            <span class="rationale">A hybrid carries two different alleles (forms) for a trait — one from each parent in a cross.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">4.</span>
+            <span class="q-text">Mendel concluded that the <u>haploid cell formed in a female reproductive organ</u> contributed one genetic factor for each trait.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">egg</span>
+            <span class="rationale">The egg is the female reproductive cell; it carries one allele for each trait, which combines with the allele from the sperm.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPT ORGANIZER -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-4 5 4 5"/><path d="M15 7l4 5-4 5"/></svg>
+        </div>
+        <h3>Key Concept Organizer</h3>
+        <span class="dir">Match each definition to a term</span>
+      </div>
+      <div class="section-body">
+        <table class="match-table">
+          <thead><tr><th>Definition</th><th>Correct Match</th></tr></thead>
+          <tbody>
+            <tr><td class="qcol">1. The passing of traits from parents to offspring</td>
+                <td class="acol"><span class="letter">E</span><span class="ans-term">heredity</span></td></tr>
+            <tr><td class="qcol">2. The study of how traits are passed on</td>
+                <td class="acol"><span class="letter">I</span><span class="ans-term">genetics</span></td></tr>
+            <tr><td class="qcol">3. When pollen from one plant lands on the pistil of a flower on the same plant</td>
+                <td class="acol"><span class="letter">A</span><span class="ans-term">self-pollination</span></td></tr>
+            <tr><td class="qcol">4. When pollen from one plant reaches the pistil of a flower on a different plant</td>
+                <td class="acol"><span class="letter">F</span><span class="ans-term">cross-pollination</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPT CHECK - DOMINANT vs RECESSIVE -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+        </div>
+        <h3>Key Concept Check · Dominant (D) or Recessive (R)?</h3>
+        <span class="dir">Mendel's seven pea-plant traits</span>
+      </div>
+      <div class="section-body">
+
+        <div class="key-banner">
+          <span class="kb-icon">🌱</span>
+          <span class="kb-text"><b>Mendel's Pea Plant Traits:</b> For each of the seven characteristics Mendel studied, one form is dominant (always expressed when present) and one form is recessive (only expressed when both alleles are recessive).</span>
+        </div>
+
+        <!-- Pea Traits SmartArt -->
+        <div class="pea-grid">
+          <div class="pea-card">
+            <div class="pea-side dom">
+              <span class="tag">Dominant</span>
+              <div class="pea-icon">🟣</div>
+              <div class="lbl">2. Purple Flowers</div>
+              <div class="dr-pill d">D</div>
+            </div>
+            <div class="pea-side rec">
+              <span class="tag">Recessive</span>
+              <div class="pea-icon">⚪</div>
+              <div class="lbl">1. White Flowers</div>
+              <div class="dr-pill r">R</div>
+            </div>
+          </div>
+
+          <div class="pea-card">
+            <div class="pea-side dom">
+              <span class="tag">Dominant</span>
+              <div class="pea-icon">🟡</div>
+              <div class="lbl">3. Yellow Seeds</div>
+              <div class="dr-pill d">D</div>
+            </div>
+            <div class="pea-side rec">
+              <span class="tag">Recessive</span>
+              <div class="pea-icon">🟢</div>
+              <div class="lbl">4. Green Seeds</div>
+              <div class="dr-pill r">R</div>
+            </div>
+          </div>
+
+          <div class="pea-card">
+            <div class="pea-side dom">
+              <span class="tag">Dominant</span>
+              <div class="pea-icon">⭕</div>
+              <div class="lbl">6. Round Seeds</div>
+              <div class="dr-pill d">D</div>
+            </div>
+            <div class="pea-side rec">
+              <span class="tag">Recessive</span>
+              <div class="pea-icon">〰️</div>
+              <div class="lbl">5. Wrinkled Seeds</div>
+              <div class="dr-pill r">R</div>
+            </div>
+          </div>
+
+          <div class="pea-card">
+            <div class="pea-side dom">
+              <span class="tag">Dominant</span>
+              <div class="pea-icon">🟩</div>
+              <div class="lbl">7. Smooth Pods</div>
+              <div class="dr-pill d">D</div>
+            </div>
+            <div class="pea-side rec">
+              <span class="tag">Recessive</span>
+              <div class="pea-icon">🟫</div>
+              <div class="lbl">8. Bumpy Pods</div>
+              <div class="dr-pill r">R</div>
+            </div>
+          </div>
+
+          <div class="pea-card">
+            <div class="pea-side dom">
+              <span class="tag">Dominant</span>
+              <div class="pea-icon">📏</div>
+              <div class="lbl">10. Long Stems</div>
+              <div class="dr-pill d">D</div>
+            </div>
+            <div class="pea-side rec">
+              <span class="tag">Recessive</span>
+              <div class="pea-icon">📐</div>
+              <div class="lbl">9. Short Stems</div>
+              <div class="dr-pill r">R</div>
+            </div>
+          </div>
+
+          <div class="pea-card" style="background: var(--navy-deep); color: var(--ivory); padding: 14px;">
+            <div style="text-align:center; width:100%;">
+              <div style="font-style: italic; color: var(--gold); letter-spacing: 1.5px; font-size: 12px; text-transform: uppercase; margin-bottom: 6px;">Summary</div>
+              <div style="font-size: 14px; line-height: 1.5;">
+                <b>5 Dominant Traits:</b> Purple flowers, Yellow seeds, Round seeds, Smooth pods, Long stems<br><br>
+                <b>5 Recessive Traits:</b> White flowers, Green seeds, Wrinkled seeds, Bumpy pods, Short stems
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LESSON REVIEW QUIZ (MULTIPLE CHOICE) -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+        </div>
+        <h3>Lesson Review Quiz · Multiple Choice</h3>
+        <span class="dir">Choose the correct answer</span>
+      </div>
+      <div class="section-body">
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">Why did Mendel use cross-pollination in his experiments?</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">B &mdash; to control which plants pollinated other plants</span>
+            <span class="rationale">By manually transferring pollen between selected plants, Mendel could control the parentage of each offspring and track how specific traits were inherited.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text">What did Mendel conclude about inherited traits?</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">B &mdash; Two factors control each inherited trait</span>
+            <span class="rationale">Mendel concluded that each trait is controlled by two factors (now called alleles) — one inherited from each parent.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================
+       LESSON 3 — HEREDITY DISCOVERIES
+       ============================================ -->
+  <section class="lesson-panel" id="L3">
+
+    <div class="lesson-banner">
+      <div class="badge"><div class="lbl">LESSON</div><div class="n">3</div></div>
+      <div class="banner-text">
+        <h2>Mo2-L3 · What did Mendel Discover About Heredity?</h2>
+        <div class="topic">Genotype, Phenotype, Inherited vs Learned Traits</div>
+      </div>
+    </div>
+
+    <!-- VOCABULARY REVIEW (relationships) -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Vocabulary Review · Term Relationships</h3>
+        <span class="dir">Explain the relationship in complete sentences</span>
+      </div>
+      <div class="section-body">
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text"><b>heterozygous</b> ; <b>homozygous</b></span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">Both terms describe an organism's pair of alleles for a trait. A <b>homozygous</b> organism has two identical alleles (e.g., TT or tt), while a <b>heterozygous</b> organism has two different alleles (e.g., Tt).</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text"><b>heredity</b> ; <b>genetics</b></span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value"><b>Heredity</b> is the natural process by which traits are passed from parents to offspring. <b>Genetics</b> is the scientific study of that process — the branch of biology that explains how heredity works.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">3.</span>
+            <span class="q-text"><b>genotype</b> ; <b>phenotype</b></span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">An organism's <b>genotype</b> is its genetic makeup — the actual combination of alleles it carries (e.g., Tt). Its <b>phenotype</b> is the physical expression of those alleles — the observable trait (e.g., tall stem).</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">4.</span>
+            <span class="q-text"><b>heredity</b> ; <b>trait</b></span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">A <b>trait</b> is a specific characteristic of an organism (such as eye color or seed shape). <b>Heredity</b> is the mechanism by which that trait is passed down from one generation to the next.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">5.</span>
+            <span class="q-text"><b>dominant trait</b> ; <b>recessive trait</b></span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">A <b>dominant trait</b> is expressed whenever its allele is present — even if only one copy is inherited. A <b>recessive trait</b> is only expressed when the organism inherits two copies of the recessive allele, because the dominant allele would otherwise mask it.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">6.</span>
+            <span class="q-text"><b>genetics</b> ; <b>selective breeding</b></span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value"><b>Genetics</b> is the science that explains how traits are inherited. <b>Selective breeding</b> is an applied use of genetics — humans choose parent organisms with desired traits so those traits are passed on to their offspring.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPT ORGANIZER - INHERITED vs LEARNED -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3>Key Concept Organizer · Inherited vs Learned Traits</h3>
+        <span class="dir">Sort traits from the word bank into the correct column</span>
+      </div>
+      <div class="section-body">
+
+        <div class="word-bank">
+          <span class="lbl">Word Bank:</span>
+          <span class="term">artistic</span>
+          <span class="term">hard working</span>
+          <span class="term">pleasant</span>
+          <span class="term">studious</span>
+          <span class="term">blue eyes</span>
+          <span class="term">lazy</span>
+          <span class="term">quiet</span>
+          <span class="term">talkative</span>
+          <span class="term">dimples</span>
+          <span class="term">long legs</span>
+          <span class="term">red hair</span>
+          <span class="term">thick eyebrows</span>
+          <span class="term">enjoys singing</span>
+          <span class="term">mean</span>
+          <span class="term">responsible</span>
+          <span class="term">thin fingers</span>
+          <span class="term">freckles</span>
+          <span class="term">obedient</span>
+          <span class="term">shoe size</span>
+          <span class="term">widow's peak</span>
+        </div>
+
+        <div class="trait-columns">
+          <div class="trait-col inh">
+            <div class="col-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+              <h4>Inherited Traits (passed through DNA)</h4>
+            </div>
+            <ul>
+              <li>blue eyes</li>
+              <li>dimples</li>
+              <li>long legs</li>
+              <li>red hair</li>
+              <li>thick eyebrows</li>
+              <li>thin fingers</li>
+              <li>freckles</li>
+              <li>shoe size</li>
+              <li>widow's peak</li>
+            </ul>
+          </div>
+
+          <div class="trait-col lrn">
+            <div class="col-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <h4>Learned Traits (acquired through experience)</h4>
+            </div>
+            <ul>
+              <li>artistic</li>
+              <li>hard working</li>
+              <li>pleasant</li>
+              <li>studious</li>
+              <li>lazy</li>
+              <li>quiet</li>
+              <li>talkative</li>
+              <li>enjoys singing</li>
+              <li>mean</li>
+              <li>responsible</li>
+              <li>obedient</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- KEY CONCEPT CHECK -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Key Concept Check</h3>
+        <span class="dir">List five traits of your own</span>
+      </div>
+      <div class="section-body">
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">List five inherited traits of your own.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">Eye color (brown), hair color (black), blood type (A+), attached/free earlobes, dimples, naturally curly hair, height, shoe size, widow's peak.</span>
+            <span class="rationale">(Any trait determined by genes passed from parent to child is acceptable.)</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text">List five learned traits of your own.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">Speaking a second language, playing the piano, riding a bicycle, liking a certain food, writing with the right hand (handedness is partly learned), being polite at the table, knowing how to swim.</span>
+            <span class="rationale">(Any trait acquired through practice, teaching, or experience is acceptable.)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON REVIEW QUIZ - COMPLETION -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        </div>
+        <h3>Lesson Review Quiz · Completion</h3>
+        <span class="dir">Fill in each blank with the correct term</span>
+      </div>
+      <div class="section-body">
+
+        <div class="word-bank">
+          <span class="lbl">Word Bank:</span>
+          <span class="term">dominant trait</span>
+          <span class="term">genotype</span>
+          <span class="term">heterozygous</span>
+          <span class="term">homozygous</span>
+          <span class="term">phenotype</span>
+        </div>
+
+        <div class="completion-list">
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">The alleles of all the genes on an organism's chromosomes make up its __________.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">genotype</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">An organism with two identical alleles for a trait is __________.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">homozygous</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">The way the traits of an organism appear, or are expressed, is its __________.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">phenotype</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">An organism that has two different alleles for a trait is __________.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">heterozygous</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">A __________ is a genetic factor that blocks another genetic factor.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">dominant trait</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Genotype vs Phenotype Visual -->
+        <div class="geno-grid">
+          <div class="geno-card">
+            <h5>Genotype</h5>
+            <div class="formula">Tt &times; Tt → TT, Tt, Tt, tt</div>
+            <p>The genetic makeup — the actual allele combination carried in the chromosomes. Cannot be seen directly; must be inferred from crosses or DNA testing.</p>
+          </div>
+          <div class="geno-card">
+            <h5>Phenotype</h5>
+            <div class="formula">3 Tall : 1 Short</div>
+            <p>The observable expression of those genes — what the organism looks like. Tall stems, purple flowers, brown eyes — all are phenotypes you can see.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RESPONSE TO STATEMENTS -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Response to Statements</h3>
+        <span class="dir">Short answer responses</span>
+      </div>
+      <div class="section-body">
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">Define <b>gene</b>. Use the terms <b>DNA</b> and <b>trait</b> in your response.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">A gene is a specific section of <b>DNA</b> on a chromosome that carries the instructions for a particular <b>trait</b>. Each gene codes for one characteristic, such as flower color or seed shape.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text">Contrast <b>sexual</b> and <b>asexual</b> reproduction.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">In <b>asexual reproduction</b>, a single parent produces offspring that are genetically identical to itself (e.g., mitosis, binary fission, budding). In <b>sexual reproduction</b>, two parents each contribute a gamete (sperm and egg); the offspring inherit a combination of alleles from both parents and are genetically different from either parent.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">3.</span>
+            <span class="q-text">State how people use <b>selective breeding</b>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Sample Answer:</span>
+            <span class="ans-value">People use selective breeding by choosing parent organisms that have desirable traits and allowing only those to reproduce. Over many generations, the desired trait becomes more common in the offspring — for example, breeding crop plants for higher yield, dogs for temperament, or cows for milk production.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================
+       LESSON 4 — APPLYING MENDEL'S CONCEPTS
+       ============================================ -->
+  <section class="lesson-panel" id="L4">
+
+    <div class="lesson-banner">
+      <div class="badge"><div class="lbl">LESSON</div><div class="n">4</div></div>
+      <div class="banner-text">
+        <h2>Mo2-L4 · Applying Mendel's Concepts</h2>
+        <div class="topic">Pollination, Factors &amp; Trait Inheritance</div>
+      </div>
+    </div>
+
+    <!-- VOCABULARY REVIEW -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h3>Vocabulary Review</h3>
+        <span class="dir">Replace underlined words with a term from the word bank</span>
+      </div>
+      <div class="section-body">
+
+        <div class="word-bank">
+          <span class="lbl">Word Bank:</span>
+          <span class="term">dominant trait</span>
+          <span class="term">egg</span>
+          <span class="term">genetics</span>
+          <span class="term">heredity</span>
+          <span class="term">hybrid</span>
+          <span class="term">recessive trait</span>
+          <span class="term">sperm</span>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">The other genetic factor for each trait comes from a <u>haploid cell formed in the male reproductive system</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">sperm</span>
+            <span class="rationale">The sperm is the male reproductive cell; it carries one allele for each trait and fuses with the egg during fertilization.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text">In some cases, one of the factors, such as purple flower color, was the <u>factor that blocked the other genetic factor</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">dominant trait</span>
+            <span class="rationale">A dominant trait is the genetic factor that is always expressed and blocks (masks) the effect of the recessive factor.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">3.</span>
+            <span class="q-text">The other factor was <u>the one that was blocked by the presence of the dominant factor</u>.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="ans-value">recessive trait</span>
+            <span class="rationale">A recessive trait is only expressed when no dominant allele is present, because the dominant allele masks it.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPT ORGANIZER -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7l-4 5 4 5"/><path d="M15 7l4 5-4 5"/></svg>
+        </div>
+        <h3>Key Concept Organizer</h3>
+        <span class="dir">Match each definition to a term</span>
+      </div>
+      <div class="section-body">
+        <table class="match-table">
+          <thead><tr><th>Definition</th><th>Correct Match</th></tr></thead>
+          <tbody>
+            <tr><td class="qcol">1. Bees, wind, and water</td>
+                <td class="acol"><span class="letter">C</span><span class="ans-term">pollen carriers</span></td></tr>
+            <tr><td class="qcol">2. Easily noted characteristics</td>
+                <td class="acol"><span class="letter">H</span><span class="ans-term">observable traits</span></td></tr>
+            <tr><td class="qcol">3. When offspring are the same as the parent</td>
+                <td class="acol"><span class="letter">G</span><span class="ans-term">true-breeding plant</span></td></tr>
+            <tr><td class="qcol">4. Source of pollen</td>
+                <td class="acol"><span class="letter">D</span><span class="ans-term">stamen</span></td></tr>
+            <tr><td class="qcol">5. Receiver of pollen</td>
+                <td class="acol"><span class="letter">B</span><span class="ans-term">pistil</span></td></tr>
+          </tbody>
+        </table>
+
+        <!-- Flower anatomy smart art -->
+        <div class="key-banner">
+          <span class="kb-icon">🌸</span>
+          <span class="kb-text"><b>Flower Anatomy Refresher:</b> The <b>stamen</b> (male part) produces pollen; the <b>pistil</b> (female part) receives pollen. Pollen can be carried by bees, wind, or water — collectively called <b>pollen carriers</b>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY CONCEPT CHECK - TRUE/FALSE -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Key Concept Check · True or False</h3>
+        <span class="dir">Write T (true) or F (false)</span>
+      </div>
+      <div class="section-body">
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">1.</span>
+            <span class="q-text">Mendel concluded that each trait he observed was controlled by two factors — one from the egg cell and the other from the sperm cell.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="tf-pill t">TRUE (T)</span>
+            <span class="rationale">Correct. Mendel's experiments showed that each trait is controlled by two factors (alleles) — one inherited from each parent.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">2.</span>
+            <span class="q-text">He called them factors because nothing was known about genes in his time.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="tf-pill t">TRUE (T)</span>
+            <span class="rationale">Correct. In Mendel's era (mid-1800s), DNA, chromosomes, and genes had not yet been discovered, so he used the term "factors" to describe the units of inheritance.</span>
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q-line"><span class="q-num">3.</span>
+            <span class="q-text">He concluded that a recessive factor always blocks a dominant factor.</span></div>
+          <div class="answer-block">
+            <span class="ans-label">Answer:</span>
+            <span class="tf-pill f">FALSE (F)</span>
+            <span class="rationale">It is the opposite: a <b>dominant</b> factor blocks (masks) a recessive factor. A recessive factor is only expressed when no dominant factor is present.</span>
+          </div>
+        </div>
+
+        <!-- Mendel's Factors SmartArt -->
+        <div class="key-banner">
+          <span class="kb-icon">⚗️</span>
+          <span class="kb-text"><b>Mendel's Two-Factor Model:</b> Each trait is controlled by two factors — one from each parent. The dominant factor is expressed; the recessive factor is hidden when a dominant factor is present.</span>
+        </div>
+
+        <div class="factors-flow">
+          <div class="factor-box egg">
+            <div class="factor-icon">🥚</div>
+            <h5>Egg Cell</h5>
+            <div class="desc">Female reproductive cell<br>contributes 1 factor</div>
+            <div class="alleles">T</div>
+          </div>
+          <div class="arr">+</div>
+          <div class="factor-box sperm">
+            <div class="factor-icon">🏊</div>
+            <h5>Sperm Cell</h5>
+            <div class="desc">Male reproductive cell<br>contributes 1 factor</div>
+            <div class="alleles">t</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="factor-box off">
+            <div class="factor-icon">🌱</div>
+            <h5>Offspring</h5>
+            <div class="desc">Two factors combine<br>= genotype</div>
+            <div class="alleles">Tt</div>
+          </div>
+        </div>
+
+        <!-- Punnett Square -->
+        <div class="key-banner" style="margin-top: 20px;">
+          <span class="kb-icon">▦</span>
+          <span class="kb-text"><b>Punnett Square (Tt &times; Tt):</b> A diagram used to predict the probability of offspring genotypes. This classic cross produces a 3:1 phenotype ratio.</span>
+        </div>
+
+        <div class="punnett-wrap">
+          <table class="punnett">
+            <tr>
+              <th></th><th>T</th><th>t</th>
+            </tr>
+            <tr>
+              <th>T</th>
+              <td class="tt">TT</td>
+              <td class="td">Tt</td>
+            </tr>
+            <tr>
+              <th>t</th>
+              <td class="td">Tt</td>
+              <td class="tt" style="color: var(--burgundy); background: var(--false-bg);">tt</td>
+            </tr>
+          </table>
+        </div>
+        <p style="text-align: center; font-style: italic; color: var(--muted); margin-top: 8px;">
+          Result: <b>3 Tall (TT, Tt, Tt)</b> : <b>1 Short (tt)</b> — a 3:1 dominant-to-recessive ratio.
+        </p>
+
+      </div>
+    </div>
+
+    <!-- LESSON REVIEW QUIZ - COMPLETION -->
+    <div class="section">
+      <div class="section-head">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        </div>
+        <h3>Lesson Review Quiz · Completion</h3>
+        <span class="dir">Fill in each blank with the correct term</span>
+      </div>
+      <div class="section-body">
+
+        <div class="completion-list">
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">When pollen from one plant lands on the pistil of a flower on the same plant, __________ occurs.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">self-pollination</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">When pollen from one plant reaches the pistil of a flower on a different plant, __________ occurs.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">cross-pollination</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">Plants that always produce the same traits as their parent when they are self-pollinated are __________ plants.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">true-breeding</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">A genetic factor that blocks another genetic factor is __________.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">dominant</span>
+              <span class="rationale">(also accepted: dominant trait)</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">A genetic factor that is blocked by the presence of a dominant factor is called __________.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">recessive</span>
+              <span class="rationale">(also accepted: recessive trait)</span>
+            </div>
+          </div>
+
+          <div class="qa">
+            <div class="q-line"><span class="q-num"></span>
+              <span class="q-text">The passing of traits from parents to offspring is __________.</span></div>
+            <div class="answer-block">
+              <span class="ans-label">Answer:</span>
+              <span class="ans-value">heredity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DNA Divider -->
+  <div class="dna-divider">
+    <svg viewBox="0 0 400 30" fill="none">
+      <path d="M10 15 H 150" stroke="#c9a24b" stroke-width="1.5"/>
+      <g stroke="#1e3a5f" stroke-width="2" fill="none">
+        <path d="M170 5 Q 200 15 170 25 Q 200 15 170 5"/>
+        <path d="M230 5 Q 200 15 230 25 Q 200 15 230 5"/>
+        <line x1="180" y1="10" x2="220" y2="10" stroke="#c9a24b"/>
+        <line x1="180" y1="20" x2="220" y2="20" stroke="#c9a24b"/>
+      </g>
+      <path d="M250 15 H 390" stroke="#c9a24b" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <footer class="foot">
+    <p><b>NEOSCIENCE Level 3 Workbook &middot; Module 2 Answer Key</b><br>
+    Lessons 1–4 &middot; Pages 7–11 &middot; Genetics &amp; Heredity<br>
+    <em>For instructor and self-study use &middot; Sample answers shown where student responses vary.</em></p>
+  </footer>
+
+</div>
+
+<script>
+  // ===== Tab switching =====
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.lesson-panel');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.target;
+      tabs.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Keyboard navigation between lessons
+  document.addEventListener('keydown', (e) => {
+    if (![ '1','2','3','4' ].includes(e.key)) return;
+    const idx = parseInt(e.key, 10) - 1;
+    if (tabs[idx]) tabs[idx].click();
+  });
+</script>
+</body>
+</html>
